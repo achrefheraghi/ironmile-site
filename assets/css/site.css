@@ -125,3 +125,77 @@ main>#products{padding-top:48px}
  .foot .wrap{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ports offer page (/ports/). All rules scoped to .ports; the :has() rule only widens the wrapper on that page. */
+.prose:has(>.ports){max-width:1000px}
+.ports h2{font-size:28px;line-height:1.2;margin:0 0 20px;padding-top:0;border-top:0;letter-spacing:-.01em}
+.ports h3{margin:0 0 8px;font-size:19px;line-height:1.3}
+.ports p,.ports li{max-width:72ch}
+.ports-sec{margin:0 0 64px}
+.ports-hero{background:radial-gradient(700px 320px at 90% 0,#3D35C9 0,transparent 70%),var(--ink);color:#fff;border-radius:20px;padding:48px 48px 44px;margin:0 0 64px}
+.ports-eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;margin:0 0 14px}
+.ports .ports-hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;max-width:20ch;font-weight:800}
+.ports-lead{color:#E4E3FA;font-size:19px;margin:0 0 14px}
+.ports-lead strong{color:#fff}
+.ports-cta-row{margin:28px 0 0}
+.ports-hero a:focus-visible,.ports-hero .btn:focus-visible,.ports-final a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px var(--ink)}
+.ports-cite{font-size:.68em;line-height:0;margin-left:2px}
+.ports-cite a{font-weight:700;text-decoration:none;padding:0 2px}
+.ports-cite a:hover{text-decoration:underline}
+.ports-hero .ports-cite a{color:#FFD58A}
+.ports-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ports-card{background:var(--surface);border-radius:16px;padding:24px;border-top:5px solid var(--accent);box-shadow:0 4px 14px rgba(14,12,46,.05)}
+.ports-card p{margin:0;color:var(--muted);font-size:16px}
+.ports-sec>h3{margin:32px 0 12px;font-size:21px}
+.ports-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ports-table-wrap:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ports .ports-table{display:table;width:100%;border-collapse:collapse;margin:0;font-size:16px;min-width:520px}
+.ports .ports-table th,.ports .ports-table td{border:0;border-bottom:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top;background:none}
+.ports .ports-table tbody tr:last-child th,.ports .ports-table tbody tr:last-child td{border-bottom:0}
+.ports .ports-table thead th{background:#ECEBF8;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.ports-price{display:block;font-size:24px;letter-spacing:-.01em;text-transform:none;font-weight:800;color:var(--primary-d)}
+.ports .ports-table tbody th{font-weight:600;width:34%;color:var(--text)}
+.ports .ports-table tbody td{width:33%}
+.ports .ports-table tbody tr:nth-child(even) th,.ports .ports-table tbody tr:nth-child(even) td{background:#FBFAFE}
+.ports-note{margin:20px 0 0;background:var(--surface);border-left:6px solid var(--accent);border-radius:12px;padding:16px 20px}
+.ports-note p{margin:0}.ports-note p+p{margin-top:4px;color:var(--muted)}
+.ports-two{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+.ports-list{list-style:none;padding:0;margin:0}
+.ports-list li{position:relative;padding:0 0 0 30px;margin:0 0 12px}
+.ports-list li:before{position:absolute;left:0;top:.1em;width:20px;height:20px;border-radius:50%;font:800 13px/20px var(--sans);text-align:center}
+.ports-yes li:before{content:"\2713";background:var(--primary);color:#fff}
+.ports-no li:before{content:"\2013";background:#E3E2EE;color:var(--ink)}
+.ports-out{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.ports-out h3{font-size:17px}
+.ports-out li{color:var(--muted);font-size:16px}
+.ports-steps{list-style:none;counter-reset:ports-step;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ports-steps li{counter-increment:ports-step;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0}
+.ports-steps li:before{content:counter(ports-step);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--ink);font-weight:800;margin:0 0 12px}
+.ports-steps h3{font-size:17px}
+.ports-steps p{margin:0;color:var(--muted);font-size:15px}
+.ports-work{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ports .ports-work li{max-width:none}
+.ports-work li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0}
+.ports-work h3{font-size:17px}
+.ports-work p{margin:0;color:var(--muted);font-size:15px}
+.ports-work li:last-child:nth-child(odd){grid-column:1/-1}
+.ports-ews{background:#ECEBF8;border-radius:12px;padding:16px 20px}
+.ports-faq{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
+.ports-q h3{font-size:18px}
+.ports-q p{margin:0;color:var(--muted);font-size:16px}
+.ports-final{background:var(--ink);color:#fff;border-radius:20px;padding:40px 48px;margin:0 0 48px;text-align:left}
+.ports .ports-final h2{color:#fff}
+.ports-final p{color:#E4E3FA;font-size:18px;margin:0}
+.ports-final strong{color:#fff}
+.ports-sources{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+.ports .ports-sources h2{font-size:16px;margin:0 0 8px}
+.ports-sources ol{margin:0;padding-left:20px}
+.ports-sources li{margin:4px 0;max-width:none}
+.ports-sources li:target{background:#FFF3D6;border-radius:4px}
+@media(max-width:860px){.ports-cards,.ports-faq,.ports-two{grid-template-columns:1fr}.ports-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ .ports-hero{padding:32px 20px 28px;border-radius:16px;margin-bottom:48px}.ports-lead{font-size:17px}
+ .ports-final{padding:28px 20px}.ports h2{font-size:24px}
+ .ports-steps,.ports-work{grid-template-columns:1fr}.ports-work li:last-child:nth-child(odd){grid-column:auto}
+ .ports .btn.big{display:block;text-align:center}
+ .ports .ports-table{min-width:0;font-size:14px}.ports .ports-table th,.ports .ports-table td{padding:10px}.ports-price{font-size:19px}.ports .ports-table thead th{font-size:13px}
+}
