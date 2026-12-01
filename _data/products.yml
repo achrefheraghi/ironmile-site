@@ -33,8 +33,8 @@
   icon: /assets/img/icons/code-block-plus.svg
   benefit: Syntax-highlighted code macro with line numbers, highlights and collapse.
   lead: A code macro for the Confluence Cloud editor. Syntax-highlighted code with an optional title, line numbers, highlighted lines, line wrapping and a collapse button.
-  status: pending
-  install_url: https://marketplace.atlassian.com/apps/2155597796
+  status: live
+  install_url: https://marketplace.atlassian.com/apps/2155597796/code-block-plus-for-confluence
   install_label: Install from Atlassian Marketplace
   pending_label: Coming soon on Atlassian Marketplace
   price: Free for sites with 1 to 10 users. Above that, $0.20 per user / month, billed by Atlassian.
@@ -59,8 +59,8 @@
   icon: /assets/img/icons/email-viewer.svg
   benefit: Read .msg and .eml attachments in the issue, no download needed.
   lead: A panel on the Jira issue view that lists the .msg and .eml files attached to the issue and opens the one you pick as a readable email.
-  status: pending
-  install_url: https://marketplace.atlassian.com/apps/343724251
+  status: live
+  install_url: https://marketplace.atlassian.com/apps/343724251/email-attachment-viewer-for-jira
   install_label: Install from Atlassian Marketplace
   pending_label: Coming soon on Atlassian Marketplace
   price: Free for up to 10 users. Above that, $0.30 per user / month, billed by Atlassian.
@@ -153,4 +153,15 @@
   external: true
   wide: true
   install_url: https://apps.microsoft.com/detail/9P8BPMX15LD4
+  install_label: Get it on Microsoft Store
+- slug: taskrescue
+  name: TaskRescue
+  suffix: for Windows
+  platform: Windows
+  icon: /assets/img/icons/taskrescue.svg
+  benefit: Save your Microsoft To Do lists to your PC and export them to Excel or CSV. Read-only, no account to create, and your tasks never leave your device.
+  status: live
+  external: true
+  wide: true
+  install_url: https://apps.microsoft.com/detail/9P4Z7JPDTZFG
   install_label: Get it on Microsoft Store
