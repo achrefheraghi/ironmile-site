@@ -103,7 +103,7 @@
   icon: /assets/img/icons/worklog-sync.svg
   benefit: Copy Harvest time entries into Jira worklogs so nobody types hours twice.
   lead: Copies your Harvest time entries into Jira Cloud as worklogs. You can also start a Harvest timer or add a past entry from a Jira issue.
-  status: pending
+  status: live
   install_url: https://marketplace.atlassian.com/apps/899265902
   install_label: Install from Atlassian Marketplace
   pending_label: Coming soon on Atlassian Marketplace
@@ -164,4 +164,15 @@
   external: true
   wide: true
   install_url: https://apps.microsoft.com/detail/9P4Z7JPDTZFG
+  install_label: Get it on Microsoft Store
+- slug: vectilo
+  name: Vectilo
+  suffix: for Windows
+  platform: Windows
+  icon: /assets/img/icons/vectilo.png
+  benefit: Open CorelDRAW (.cdr, .cdt, .cmx) drawings on Windows without CorelDRAW. Preview free; export to PDF, SVG and PNG.
+  status: live
+  external: true
+  wide: true
+  install_url: https://apps.microsoft.com/detail/9N6SPH76ZT8L
   install_label: Get it on Microsoft Store
