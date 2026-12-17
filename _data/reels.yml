@@ -8,6 +8,7 @@
   w: 1280
   h: 720
   runtime: "0:30"
+  date: "2026-12-17T15:36:29+01:00"
   proves: "Animated maps that move with the narration: tank columns, fronts and evacuations, in two map styles."
   made: Script, research, AI narration, animated maps, edit.
   transcript:
@@ -25,6 +26,7 @@
   w: 1280
   h: 720
   runtime: "0:35"
+  date: "2026-12-17T15:36:29+01:00"
   proves: "Four visual styles: a simulated planet orbit, a painted night scene, a line-drawn story and a pencil-sketch explainer."
   made: Script, AI narration, simulation or illustration, edit.
   transcript:
@@ -44,6 +46,7 @@
   w: 1280
   h: 720
   runtime: "0:36"
+  date: "2026-12-17T15:36:29+01:00"
   proves: "A cast of 2D characters that walk, pull, run and react, in a folk tale, a Bible parable and a fable, with captions and music."
   made: Adaptation, character design, AI narration, 2D animation, captions, music, edit.
   transcript:
@@ -60,6 +63,7 @@
   w: 1280
   h: 720
   runtime: "0:31"
+  date: "2026-12-17T15:36:29+01:00"
   proves: "3D characters present an app or a shop, with animated interface overlays. The three products are made up for these samples."
   made: Script, AI narration, 3D scenes, interface overlays, edit.
   transcript:
@@ -77,6 +81,7 @@
   w: 720
   h: 1280
   runtime: "0:36"
+  date: "2026-12-17T15:36:29+01:00"
   proves: "Vertical cuts with big captions and a hook in the first second, from ESO and NASA space imagery and from history maps."
   made: Script, AI narration, footage research and licence checks, vertical edit.
   credits: "Space imagery, cropped and re-cut: ESO/Digitized Sky Survey 2 (ack. D. De Martin); ESO/L. Calçada/Space Engine; ESO/M. Kornmesser; ESO/E. Pian/S. Smartt & ePESSTO/N. Tanvir/VIN-ROUGE; ESO/L. Calçada; ESO/VPHAS+ team (ack. Cambridge Astronomical Survey Unit); CTIO/NOIRLab/NSF/AURA, T. Matsopoulos, N. Bartmann, image processing T.A. Rector, M. Zamani & D. de Martin; NASA, ESA, CSA, STScI, Webb ERO Production Team, N. Bartmann. All CC BY 4.0. Also NASA GSFC, NASA GSFC/SDO, NASA/CXC/Univ. of Toronto/M. Durant et al., NASA/CXC/PSU/G. Pavlov et al., NASA/DOE/Fermi LAT Collaboration, R. Romani (public domain)."

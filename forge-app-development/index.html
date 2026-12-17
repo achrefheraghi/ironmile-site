@@ -1,0 +1,106 @@
+---
+layout: default
+title: Forge app development for Jira and Confluence
+description: "Forge app development for Jira and Confluence Cloud: custom site apps, Marketplace apps and Connect-to-Forge ports. Fixed quote in 2 business days."
+permalink: /forge-app-development/
+ld: service
+service_type: "Atlassian Forge app development"
+---
+{%- assign atl_forge = site.data.products | where: 'group', 'atlassian' -%}
+{%- assign atl_live = atl_forge | where: 'status', 'live' -%}
+{%- assign atl_rev = atl_forge.size | minus: atl_live.size -%}
+<div class="ports">
+
+<section class="ports-hero" aria-labelledby="fad-h1">
+  <p class="ports-eyebrow">Atlassian Forge apps</p>
+  <h1 id="fad-h1">Forge app development for Jira and Confluence</h1>
+  <p class="ports-lead">I build Forge apps for Jira Cloud and Confluence Cloud: a private app for your own site, an app for the Atlassian Marketplace, or a port of an old Connect app. {{ atl_live.size }} of my own Forge apps are live on the Atlassian Marketplace{% if atl_rev > 0 %}, {{ atl_rev }} more in review{% endif %}.</p>
+  <p class="ports-lead">You get a fixed quote within 2 business days. 50% deposit to start, the rest on delivery, and one revision round.</p>
+  <p class="ports-cta-row"><a class="btn primary big" href="mailto:support@ironmile.dev?subject=Forge%20app%20quote">Get a fixed quote</a></p>
+</section>
+
+<section class="ports-sec" aria-labelledby="fad-build">
+  <h2 id="fad-build">What I build</h2>
+  <div class="ports-cards two">
+    <div class="ports-card">
+      <h3>Custom apps for one site</h3>
+      <p>A private Forge app for your own Jira or Confluence site: a dashboard gadget, an issue panel, a macro, an admin page or a scheduled job, shaped around how your team works. It is installed on your site only.</p>
+    </div>
+    <div class="ports-card">
+      <h3>Marketplace apps</h3>
+      <p>An app you sell or give away on the Atlassian Marketplace. I build it and write the listing pages: privacy policy, terms of use, security page and docs. The submission stays in your vendor account.</p>
+    </div>
+    <div class="ports-card">
+      <h3>Connect-to-Forge ports</h3>
+      <p>Atlassian Connect support ends on 31 January 2027.<sup class="ports-cite"><a href="#fad-src-1" aria-label="Source 1">1</a></sup> Atlassian says private Connect apps "may stop working properly" after that.<sup class="ports-cite"><a href="#fad-src-2" aria-label="Source 2">2</a></sup> I port one Connect app to Forge for a fixed price: <strong>$750 for a small port, $1,500 for a standard one.</strong> <a href="/ports/">See sizes and scope</a>.</p>
+    </div>
+    <div class="ports-card">
+      <h3>Integrations through web triggers</h3>
+      <p>Another system pushes events into Jira through a Forge web trigger, and the app shows them where people work. My <a href="/azure-builds/">Pipeline Builds</a> app does this: Azure DevOps service hooks feed a web trigger, and builds and deployments appear on the Jira issue.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ports-sec" aria-labelledby="fad-built">
+  <h2 id="fad-built">Apps I have built</h2>
+  <p>These are my own Forge apps. Install them, read their docs and judge the work before you write.</p>
+  <ul class="ports-work">
+    {% for p in atl_forge %}<li><h3><a href="/{{ p.slug }}/">{{ p.name | escape }} {{ p.suffix | escape }}</a></h3><p><strong>{{ p.platform | escape }}.</strong> {{ p.benefit | escape }} {% if p.status == 'live' %}Live on the Atlassian Marketplace.{% else %}In Marketplace review.{% endif %}</p></li>
+    {% endfor %}
+  </ul>
+  <p>Code Block Plus also has an importer for Better Code Macro blocks: read the <a href="/code-block-plus/migrating">migration guide</a>.</p>
+</section>
+
+<section class="ports-sec" aria-labelledby="fad-get">
+  <h2 id="fad-get">What you get</h2>
+  <ul class="ports-list ports-yes">
+    <li><strong>Code in your repository</strong>, on a branch, with a clear commit history.</li>
+    <li><strong>Tests</strong> for the code I write, runnable with one command.</li>
+    <li><strong>A deploy to your development site</strong>, so you can try the app before it goes anywhere else.</li>
+    <li><strong>Handover notes.</strong> How to deploy, which scopes the app asks for and why, and what to watch after go-live.</li>
+    <li><strong>Marketplace listing pages</strong>, if you list the app: privacy policy, terms of use, security page and docs.</li>
+    <li><strong>One revision round</strong> for anything that does not match the agreed scope.</li>
+  </ul>
+  <p>Deploying to production and submitting to the Marketplace stay with you. Support after the revision round is a separate quote.</p>
+</section>
+
+<section class="ports-sec" aria-labelledby="fad-how">
+  <h2 id="fad-how">How it works</h2>
+  <ol class="ports-steps">
+    <li><h3>Send the brief.</h3><p>Email what the app should do, who uses it, and whether it is for Jira, Confluence or both. For a port, send the repository link.</p></li>
+    <li><h3>Get a fixed quote in 2 business days.</h3><p>It names the scope, the price, the delivery date and the scopes the app will ask for.</p></li>
+    <li><h3>Pay the 50% deposit.</h3><p>Work starts when it arrives.</p></li>
+    <li><h3>Get the delivery.</h3><p>Code, tests, the deploy to your development site and handover notes. Pay the other 50%. The revision round starts that day.</p></li>
+  </ol>
+</section>
+
+<section class="ports-sec" aria-labelledby="fad-faq">
+  <h2 id="fad-faq">Questions</h2>
+  <div class="ports-faq">
+    <div class="ports-q"><h3>Can the app be eligible for Runs on Atlassian?</h3>
+    <p>Say so in the brief if it matters to you, because it shapes the design. The quote says if anything in your plan stands in the way, and I confirm eligibility on a development deploy. Two of my apps, Text &amp; Announcement Gadget and Pipeline Builds, are eligible.</p></div>
+    <div class="ports-q"><h3>What data does the app touch, and which scopes does it ask for?</h3>
+    <p>Only what the job needs. Text &amp; Announcement Gadget asks for no permissions and sends no data out of your Jira site. The handover notes list every scope your app asks for and why, so your security team can review it.</p></div>
+    <div class="ports-q"><h3>Who owns the code?</h3>
+    <p>You do. The code goes into your repository, and once the final 50% is paid you can change it, sell it or hand it to another developer.</p></div>
+    <div class="ports-q"><h3>Are you an Atlassian Solution Partner?</h3>
+    <p>No. Ironmile is a Marketplace vendor with {{ atl_live.size }} Forge apps live on the Atlassian Marketplace. If your client needs a Solution Partner, I can work as a subcontractor behind one, under your name and your client relationship.</p></div>
+  </div>
+</section>
+
+<section class="ports-final" aria-labelledby="fad-quote">
+  <h2 id="fad-quote">Get a quote</h2>
+  <p>Email what the app should do, or the repository link for a port, to <strong>support@ironmile.dev</strong>. You get a fixed price within 2 business days.</p>
+  <p class="ports-cta-row"><a class="btn primary big" href="mailto:support@ironmile.dev?subject=Forge%20app%20quote">Get a fixed quote</a></p>
+  <p>Planning a migration yourself? Read the <a href="/guides/">guides for Forge and Graph migrations</a>, or see <a href="/services/">all services</a>.</p>
+</section>
+
+<section class="ports-sources" aria-labelledby="fad-src">
+  <h2 id="fad-src">Sources</h2>
+  <ol>
+    <li id="fad-src-1">Atlassian, <a href="https://community.developer.atlassian.com/t/connect-end-of-support-extended-to-january-31-2027/102002">"Connect end of support extended to January 31, 2027"</a> (3 August 2026).</li>
+    <li id="fad-src-2">Atlassian, <a href="https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-end-of-support-private-apps/">Connect end of support for private apps</a>.</li>
+  </ol>
+</section>
+
+</div>

@@ -3,6 +3,8 @@ layout: landing
 title: Services
 description: Hire Ironmile for Atlassian Forge, Google Workspace and Windows apps, automation, and narrated or animated videos. Fixed-price quotes.
 permalink: /services/
+ld: service
+service_type: "App development, automation and video production"
 ---
 {%- assign atl = site.data.products | where: 'group', 'atlassian' -%}
 {%- assign goo = site.data.products | where: 'group', 'google' -%}
@@ -51,6 +53,7 @@ permalink: /services/
           <ul class="proof-links">
             {% for p in atl %}<li><a href="/{{ p.slug }}/"><img src="{{ p.icon | relative_url }}" alt="" width="22" height="22" loading="lazy"><span>{{ p.name | escape }}</span></a>{% if p.status != 'live' %}<span class="pill is-review">In review</span>{% endif %}</li>{% endfor %}
           </ul>
+          <a class="track-link" href="/forge-app-development/">Forge app development</a>
         </article>
         <article class="track">
           <p class="track-k">Google Docs and Workspace</p>
@@ -74,6 +77,7 @@ permalink: /services/
           <p>I move one Atlassian Connect app to Forge, or one EWS script or app to Microsoft Graph. You know the price before any work starts.</p>
           <p class="track-price"><span><strong>$750</strong> small port</span><span><strong>$1,500</strong> standard port</span></p>
           <a class="track-link" href="/ports/">Sizes, scope and deadlines</a>
+          <a class="track-link" href="/guides/">Migration guides</a>
         </article>
       </div>
       <div class="svc-get">
@@ -137,9 +141,9 @@ permalink: /services/
       </div>
     </div>
     <ul class="formats">
-      <li><span class="fmt-n" aria-hidden="true">01</span><h3>History documentaries</h3><p>Narrated history, told with animated maps.</p></li>
+      <li><span class="fmt-n" aria-hidden="true">01</span><h3><a href="/history-documentary-videos/">History documentaries</a></h3><p>Narrated history, told with animated maps.</p></li>
       <li><span class="fmt-n" aria-hidden="true">02</span><h3>Science and "what if" explainers</h3><p>Science topics and "what if" questions, explained step by step.</p></li>
-      <li><span class="fmt-n" aria-hidden="true">03</span><h3>Animated kids' stories</h3><p>Bible stories, fables and folk tales with a cast of 2D characters, narration, captions and music. Illustrated audiobooks of classic tales too.</p></li>
+      <li><span class="fmt-n" aria-hidden="true">03</span><h3><a href="/kids-story-videos/">Animated kids' stories</a></h3><p>Bible stories, fables and folk tales with a cast of 2D characters, narration, captions and music. Illustrated audiobooks of classic tales too.</p></li>
       <li><span class="fmt-n" aria-hidden="true">04</span><h3>3D character explainers</h3><p>A 3D character presents your product or your app.</p></li>
       <li><span class="fmt-n" aria-hidden="true">05</span><h3>Shorts and Reels</h3><p>YouTube Shorts and Facebook Reels, cut for vertical screens.</p></li>
       <li><span class="fmt-n" aria-hidden="true">06</span><h3>Packaging</h3><p>Titles, thumbnails and descriptions for each video.</p></li>

@@ -3,8 +3,8 @@ layout: default
 title: Connect to Forge and EWS to Graph ports
 description: Fixed-price ports of one Atlassian Connect app to Forge, or one EWS script or app to Microsoft Graph. $750 small, $1,500 standard, 50% deposit.
 permalink: /ports/
-sitemap: false
-noindex: true
+ld: service
+service_type: "Connect to Forge and EWS to Microsoft Graph ports"
 ---
 {%- assign atl_forge = site.data.products | where: 'group', 'atlassian' -%}
 {%- assign atl_live = atl_forge | where: 'status', 'live' -%}

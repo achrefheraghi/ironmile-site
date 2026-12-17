@@ -1,0 +1,25 @@
+{%- comment -%}Structured data (schema.org JSON-LD). Org on every page; plus WebSite (home), SoftwareApplication (live product pages),
+VideoObject (/work/ = all reels; any page with `reel: "NN"`), Service (`ld: service`), Article (`ld: article`).{%- endcomment -%}
+{%- assign ld_url = page.url | replace: 'index.html', '' | remove: '.html' | absolute_url -%}
+{%- assign ld_org = '/#org' | absolute_url -%}
+{%- assign ld_desc = page.description | default: site.description -%}
+{%- capture ld_nodes -%}
+{"@type":"Organization","@id":{{ ld_org | jsonify }},"name":"Ironmile","url":{{ '/' | absolute_url | jsonify }},"logo":{{ '/brand/ironmile-logo-288.png' | absolute_url | jsonify }},"email":"support@ironmile.dev","description":{{ site.description | jsonify }}}
+{%- if page.url == '/' -%}
+,{"@type":"WebSite","@id":{{ '/#website' | absolute_url | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"name":"Ironmile","publisher":{"@id":{{ ld_org | jsonify }}}}
+{%- endif -%}
+{%- if page.product -%}{%- assign ld_p = site.data.products | where: 'slug', page.product | first -%}
+{%- if ld_p and ld_p.status == 'live' -%}
+,{"@type":"SoftwareApplication","name":{{ ld_p.name | append: ' ' | append: ld_p.suffix | jsonify }},"applicationCategory":"BusinessApplication","operatingSystem":{{ ld_p.platform | jsonify }},"description":{{ ld_p.lead | jsonify }},"url":{{ ld_url | jsonify }},"installUrl":{{ ld_p.install_url | jsonify }},"publisher":{"@id":{{ ld_org | jsonify }}}}
+{%- endif -%}{%- endif -%}
+{%- if page.url == '/work/' -%}{%- assign ld_reels = site.data.reels -%}{%- elsif page.reel -%}{%- assign ld_reels = site.data.reels | where: 'n', page.reel -%}{%- else -%}{%- assign ld_reels = nil -%}{%- endif -%}
+{%- for r in ld_reels -%}{%- assign ld_t = r.runtime | split: ':' -%}
+,{"@type":"VideoObject","@id":{{ '/work/#reel-' | append: r.n | absolute_url | jsonify }},"name":{{ r.title | append: ' showreel' | jsonify }},"description":{{ r.proves | jsonify }},"thumbnailUrl":{{ '/assets/work/' | append: r.slug | append: '.jpg' | absolute_url | jsonify }},"contentUrl":{{ '/assets/work/' | append: r.slug | append: '.mp4' | absolute_url | jsonify }},"uploadDate":{{ r.date | jsonify }},"duration":{{ 'PT' | append: ld_t[0] | append: 'M' | append: ld_t[1] | append: 'S' | jsonify }},"url":{{ '/work/#reel-' | append: r.n | absolute_url | jsonify }},"publisher":{"@id":{{ ld_org | jsonify }}}}
+{%- endfor -%}
+{%- if page.ld == 'service' -%}
+,{"@type":"Service","name":{{ page.service_type | jsonify }},"serviceType":{{ page.service_type | jsonify }},"description":{{ ld_desc | jsonify }},"url":{{ ld_url | jsonify }},"areaServed":"Worldwide","provider":{"@id":{{ ld_org | jsonify }}}}
+{%- elsif page.ld == 'article' -%}{%- assign ld_mod = page.updated | default: page.date -%}
+,{"@type":"Article","headline":{{ page.title | jsonify }},"description":{{ ld_desc | jsonify }},"datePublished":{{ page.date | jsonify }},"dateModified":{{ ld_mod | jsonify }},"mainEntityOfPage":{{ ld_url | jsonify }},"image":{{ '/assets/img/og.png' | absolute_url | jsonify }},"author":{"@id":{{ ld_org | jsonify }}},"publisher":{"@id":{{ ld_org | jsonify }}}}
+{%- endif -%}
+{%- endcapture -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{{ ld_nodes | strip_newlines | replace: '</', '<\/' }}]}</script>
