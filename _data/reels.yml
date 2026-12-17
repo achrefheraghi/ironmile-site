@@ -39,20 +39,20 @@
 - n: "03"
   slug: 03-kids-stories
   open_captions: true
-  title: Stories and audiobooks
+  title: Animated kids' stories
   ratio: "16:9"
   w: 1280
   h: 720
-  runtime: "0:31"
-  proves: "Animated stories for children with word-by-word captions, and an illustrated audiobook of a classic tale."
-  made: Adaptation, AI narration, animated scenes, captions, edit.
+  runtime: "0:36"
+  proves: "A cast of 2D characters that walk, pull, run and react, in a folk tale, a Bible parable and a fable, with captions and music."
+  made: Adaptation, character design, AI narration, 2D animation, captions, music, edit.
   transcript:
-    - "On screen: a cartoon lion sleeps under a tree; a mouse wakes it."
-    - "Once upon a time, a tiny mouse woke a sleeping lion. The lion caught him. But the mouse said: let me go, and one day I will help you. The lion laughed and let him go."
-    - "On screen: Noah builds an ark, animals walk in two by two, rain falls, then a rainbow."
-    - "God told Noah to build a great ark. The animals came two by two. The rain fell for forty days and forty nights, and when it stopped, a rainbow filled the sky."
-    - "On screen: an illustrated narrator in a dark room, from an audiobook of Edgar Allan Poe's The Tell-Tale Heart."
-    - "The disease had sharpened my senses, not destroyed, not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth."
+    - "On screen: an old man pulls at a giant purple turnip in a garden."
+    - "Grandpa's turnip grew and grew. He pulled. Nothing. So he tied on a rope. Heave... ho! It would not budge."
+    - "On screen: at night in a forest, a lamb is stuck in thorns; a shepherd with a lantern steps between the lamb and a wolf."
+    - "Then, a tiny \"baa!\" The lamb was stuck in the thorns, and wolf was creeping close. The shepherd ran. He stood between wolf and his lamb, tall and brave."
+    - "On screen: a lion is caught in a net; a mouse chews through the rope and the lion walks free."
+    - "Days later, the lion was caught in a hunter's net. The little mouse came running and chewed the ropes, until the lion was free. Even the smallest friend can be a big help."
 - n: "04"
   slug: 04-3d-characters
   title: 3D character explainers
