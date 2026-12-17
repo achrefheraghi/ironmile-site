@@ -1,0 +1,78 @@
+---
+layout: landing
+title: Video work
+description: Showreels of videos made by Ironmile, one per format. History documentaries with animated maps, explainers, stories and audiobooks, 3D characters, Shorts and thumbnails.
+permalink: /work/
+---
+{%- assign reels = site.data.reels -%}
+{%- assign wide = reels | where: 'ratio', '16:9' -%}
+{%- assign lead = wide | first -%}
+{%- assign tall = reels | where: 'ratio', '9:16' | first -%}
+<section class="hero svc-hero work-hero" aria-labelledby="work-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Ironmile · video work</p>
+      <h1 id="work-h">One reel for <span class="hl">each format</span>.</h1>
+      <p class="lead">Every clip below is cut from a finished video I made: script, AI narration, visuals and edit. Turn the sound on. Captions and transcripts are included.</p>
+      <div class="row">
+        <a class="btn primary big" href="mailto:support@ironmile.dev?subject=Video%20brief">Send a video brief</a>
+        <a class="btn ghost big" href="/services/#video">Video services and terms</a>
+      </div>
+    </div>
+    <nav class="svc-index" aria-label="On this page">
+      <p class="svc-index-h" aria-hidden="true">On this page</p>
+      <ol>
+        {% for r in reels %}<li><a href="#reel-{{ r.n }}"><span class="svc-index-n" aria-hidden="true">{{ r.n }}</span><span><strong>{{ r.title | escape }}</strong><small>{{ r.ratio }} reel · {{ r.runtime }}</small></span></a></li>{% endfor %}
+        <li><a href="#reel-06"><span class="svc-index-n" aria-hidden="true">06</span><span><strong>Packaging</strong><small>Thumbnails</small></span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+<div class="mile-rule" aria-hidden="true"></div>
+
+<section class="band band-dark work" aria-labelledby="reels-h">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="reels-h" class="sec">Showreels</h2>
+      <p class="band-kicker">Each reel joins three or four short moments from different videos of the same kind. 16:9 for YouTube and wide screens, 9:16 for Shorts and Reels.</p>
+    </div>
+
+    {% include reel.html r=lead cls="reel-lead" %}
+
+    <div class="reel-grid">
+      {%- for r in wide -%}{%- if r.slug != lead.slug -%}{% include reel.html r=r %}{%- endif -%}{%- endfor -%}
+    </div>
+
+    <div class="reel-pair">
+      {%- if tall -%}{% include reel.html r=tall cls="reel-tall" %}{%- endif -%}
+      <figure class="reel reel-thumbs" id="reel-06">
+        <div class="thumb-grid">
+          {%- for t in site.data.work_thumbs -%}
+          <img src="{{ '/assets/work/thumbs/' | append: t.file | relative_url }}" alt="{{ t.alt | escape }}" width="640" height="360" loading="lazy" decoding="async">
+          {%- endfor -%}
+        </div>
+        <figcaption>
+          <p class="reel-meta"><span class="fmt-n">06</span><span>{{ site.data.work_thumbs.size }} thumbnails</span></p>
+          <h3>Packaging</h3>
+          <p>Thumbnails made for each video and built to read in a phone feed. Titles and descriptions come with them.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band contact-band" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="eyebrow">Start with an email</p>
+        <h2 id="contact-h">Have a story to tell on video?</h2>
+        <p>Write to <a href="mailto:support@ironmile.dev">support@ironmile.dev</a> with the topic, the length, the format and your deadline. I reply with a fixed price and a delivery date within 2 business days.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary big" href="mailto:support@ironmile.dev?subject=Video%20brief">Send a video brief</a>
+        <a class="btn ghost big" href="/services/#video">Video services</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+{%- assign r = include.r -%}
+<figure class="reel{% if include.cls %} {{ include.cls }}{% endif %}" id="reel-{{ r.n }}">
+  <video aria-label="{{ r.title | escape }} reel" controls preload="none" playsinline poster="{{ '/assets/work/' | append: r.slug | append: '.jpg' | relative_url }}" width="{{ r.w }}" height="{{ r.h }}" aria-describedby="reel-{{ r.n }}-what">
+    <source src="{{ '/assets/work/' | append: r.slug | append: '.mp4' | relative_url }}" type="video/mp4">
+    <track kind="captions" src="{{ '/assets/work/' | append: r.slug | append: '.vtt' | relative_url }}" srclang="en" label="English"{% unless r.open_captions %} default{% endunless %}>
+    <p><a href="{{ '/assets/work/' | append: r.slug | append: '.mp4' | relative_url }}">Download the {{ r.title | escape }} reel (MP4)</a></p>
+  </video>
+  <figcaption>
+    <p class="reel-meta"><span class="fmt-n">{{ r.n }}</span><span>{{ r.ratio }} · {{ r.runtime }}</span></p>
+    <h3>{{ r.title | escape }}</h3>
+    <p id="reel-{{ r.n }}-what">{{ r.proves | escape }}</p>
+    <p class="reel-made">{{ r.made | escape }}</p>
+    <p class="reel-ask"><a href="mailto:support@ironmile.dev?subject={{ 'Video brief: ' | append: r.title | uri_escape }}">Ask for this format<span class="sr">: {{ r.title | escape }}</span></a></p>
+    <details class="reel-tx">
+      <summary>Transcript<span class="sr">: {{ r.title | escape }}</span></summary>
+      {% for line in r.transcript %}<p>{{ line | escape }}</p>{% endfor %}
+    </details>
+    {%- if r.credits %}
+    <details class="reel-tx reel-credits">
+      <summary>Image credits<span class="sr">: {{ r.title | escape }}</span></summary>
+      <p>{{ r.credits | escape }}</p>
+      <p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a></p>
+    </details>
+    {%- endif %}
+  </figcaption>
+</figure>

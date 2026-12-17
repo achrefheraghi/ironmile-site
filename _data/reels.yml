@@ -1,0 +1,91 @@
+# Showreels on /work/. One entry per format, in page order.
+# Files: assets/work/<slug>.mp4, .jpg (poster), .vtt (captions).
+# The first 16:9 entry is the lead reel; the first 9:16 entry sits beside the thumbnails.
+- n: "01"
+  slug: 01-history
+  title: History documentaries
+  ratio: "16:9"
+  w: 1280
+  h: 720
+  runtime: "0:30"
+  proves: "Animated maps that move with the narration: tank columns, fronts and evacuations, in two map styles."
+  made: Script, research, AI narration, animated maps, edit.
+  transcript:
+    - "On screen: a column of tanks crawls through a forest on an animated map of the Ardennes."
+    - "A German tank army sat stuck in a forest, nose to tail for 150 miles. Allied pilots flew over it and reported what they saw, and no big bomber attack ever came."
+    - "On screen: the Dunkirk pocket shrinks on the map as ships carry troops away."
+    - "On the perimeter, French divisions held the door to the end. By the time Dunkirk fell on the 4th of June, more than 330,000 men had got away."
+    - "On screen: cartoon country characters on a map of Europe link up into alliances."
+    - "Germany had promised to stand with Austria-Hungary. France had promised the same to Russia, so a fight in the Balkans could not stay in the Balkans."
+- n: "02"
+  slug: 02-explainers
+  open_captions: true
+  title: Explainers in four styles
+  ratio: "16:9"
+  w: 1280
+  h: 720
+  runtime: "0:35"
+  proves: "Four visual styles: a simulated planet orbit, a painted night scene, a line-drawn story and a pencil-sketch explainer."
+  made: Script, AI narration, simulation or illustration, edit.
+  transcript:
+    - "On screen: a simulated Mars swings toward Earth on its orbit."
+    - "Then the red dot in our night sky starts to grow, and it is falling toward eight billion people. Would anything on Earth survive?"
+    - "On screen: a painted storage unit at night; a man called Wren talks to a stranger."
+    - "Wren does not shout at him. He talks to him, softly, like someone running late. Then Wren sees you, and slides a key under the door. Lock yourself in, and I'll hold the front."
+    - "On screen: a line drawing of a dog asleep on a rug lifts its head."
+    - "It is late, and the dog has been asleep on the rug for an hour. Its paws twitch, running somewhere in a dream. Then the head comes up."
+    - "On screen: a pencil-sketch explainer about fasting before a blood test."
+    - "Your patients don't read leaflets. They watch. Fasting for a blood test. No food for eight hours."
+- n: "03"
+  slug: 03-kids-stories
+  open_captions: true
+  title: Stories and audiobooks
+  ratio: "16:9"
+  w: 1280
+  h: 720
+  runtime: "0:31"
+  proves: "Animated stories for children with word-by-word captions, and an illustrated audiobook of a classic tale."
+  made: Adaptation, AI narration, animated scenes, captions, edit.
+  transcript:
+    - "On screen: a cartoon lion sleeps under a tree; a mouse wakes it."
+    - "Once upon a time, a tiny mouse woke a sleeping lion. The lion caught him. But the mouse said: let me go, and one day I will help you. The lion laughed and let him go."
+    - "On screen: Noah builds an ark, animals walk in two by two, rain falls, then a rainbow."
+    - "God told Noah to build a great ark. The animals came two by two. The rain fell for forty days and forty nights, and when it stopped, a rainbow filled the sky."
+    - "On screen: an illustrated narrator in a dark room, from an audiobook of Edgar Allan Poe's The Tell-Tale Heart."
+    - "The disease had sharpened my senses, not destroyed, not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth."
+- n: "04"
+  slug: 04-3d-characters
+  title: 3D character explainers
+  ratio: "16:9"
+  w: 1280
+  h: 720
+  runtime: "0:31"
+  proves: "3D characters present an app or a shop, with animated interface overlays. The three products are made up for these samples."
+  made: Script, AI narration, 3D scenes, interface overlays, edit.
+  transcript:
+    - "On screen: a man on a sofa opens a budgeting app; a savings chart pops up beside him."
+    - "Then he finds Larkly, one app that gathers every account and sorts every payment. In seconds, he sees where each dollar goes, and Larkly suggests small savings goals."
+    - "On screen: a woman books a clinic slot on her phone; open times and a 'Booked!' badge appear."
+    - "Then she opens Mintwell and sees every nearby clinic with open times live. One tap books the slot, and a reminder shows up before the visit."
+    - "On screen: a baker hands a box to a courier on a scooter; an 'Orders +38%' badge appears."
+    - "Couriers are matched in one click, and customers follow a live map. Now orders flow, customers smile, and Marcus is back at his ovens."
+- n: "05"
+  slug: 05-shorts
+  open_captions: true
+  title: Shorts and Reels
+  ratio: "9:16"
+  w: 720
+  h: 1280
+  runtime: "0:36"
+  proves: "Vertical cuts with big captions and a hook in the first second, from ESO and NASA space imagery and from history maps."
+  made: Script, AI narration, footage research and licence checks, vertical edit.
+  credits: "Space imagery, cropped and re-cut: ESO/Digitized Sky Survey 2 (ack. D. De Martin); ESO/L. Calçada/Space Engine; ESO/M. Kornmesser; ESO/E. Pian/S. Smartt & ePESSTO/N. Tanvir/VIN-ROUGE; ESO/L. Calçada; ESO/VPHAS+ team (ack. Cambridge Astronomical Survey Unit); CTIO/NOIRLab/NSF/AURA, T. Matsopoulos, N. Bartmann, image processing T.A. Rector, M. Zamani & D. de Martin; NASA, ESA, CSA, STScI, Webb ERO Production Team, N. Bartmann. All CC BY 4.0. Also NASA GSFC, NASA GSFC/SDO, NASA/CXC/Univ. of Toronto/M. Durant et al., NASA/CXC/PSU/G. Pavlov et al., NASA/DOE/Fermi LAT Collaboration, R. Romani (public domain)."
+  transcript:
+    - "On screen: a bright star loops around an empty point in a star field."
+    - "This star is circling something nobody can see. A telescope caught it wobbling, tugged by a dark partner. Weigh that partner and you get 33 suns."
+    - "On screen: an animated map of Singapore, 15 February 1942."
+    - "Britain surrendered Singapore to an army about half its size and almost out of shells. That army's general later called the whole attack a bluff."
+    - "On screen: a blue dot appears beside a galaxy; two dead stars spiral together."
+    - "This blue dot was felt on Earth before anyone saw it. Two dead stars, each the size of a city, collided."
+    - "On screen: an X-ray movie of a pulsar's jet, then city lights seen from orbit."
+    - "This dead star is whipping a jet across space. It's an exploded star's crushed core, as wide as your city, yet it spins 11 times every second."
