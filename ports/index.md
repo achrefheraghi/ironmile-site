@@ -6,6 +6,9 @@ permalink: /ports/
 sitemap: false
 noindex: true
 ---
+{%- assign atl_forge = site.data.products | where: 'group', 'atlassian' -%}
+{%- assign atl_live = atl_forge | where: 'status', 'live' -%}
+{%- assign atl_rev = atl_forge.size | minus: atl_live.size -%}
 <div class="ports">
 
 <section class="ports-hero" aria-labelledby="ports-h1">
@@ -97,7 +100,7 @@ noindex: true
         <li>Deploying to production, or submitting a Marketplace listing or update. You keep control of both.</li>
         <li>Marketplace listing copy, security questionnaires and app review.</li>
         <li>For Graph: features Microsoft has said it will not add to Graph (generic public folder access, generic Microsoft 365 Group mailbox access, legacy Discovery Mailboxes).<sup class="ports-cite"><a href="#ports-src-3" aria-label="Source 3">3</a></sup> If your code uses one, the quote says so and suggests an alternative.</li>
-        <li>Support after the revision round. Ask if you want an hourly or monthly rate.</li>
+        <li>Support after the revision round. Ask for a separate support quote.</li>
       </ul>
     </div>
   </div>
@@ -115,13 +118,13 @@ noindex: true
 
 <section class="ports-sec" aria-labelledby="ports-built">
   <h2 id="ports-built">What I have built</h2>
-  <p>I have not done a paid port before. Here is the Forge work you can judge me on. None of these apps is on the Atlassian Marketplace yet.</p>
+  <p>I have not done a paid port before. Here is the Forge work you can judge me on. {{ atl_live.size }} of these apps are live on the Atlassian Marketplace{% if atl_rev > 0 %}; {{ atl_rev }} in review{% endif %}.</p>
   <ul class="ports-work">
-    <li><h3>Text &amp; Announcement Gadget for Jira</h3><p>A dashboard gadget built on Forge UI Kit. No backend, no scopes, no outbound network calls. Deployed to production and eligible for Runs on Atlassian.</p></li>
-    <li><h3>Code Block Plus for Confluence</h3><p>A Forge macro with syntax highlighting for 84 languages, PDF and Word export, and an admin page that scans a site for Better Code Macro blocks.</p></li>
-    <li><h3>Pipeline Builds &amp; Deployments via Webhook for Jira</h3><p>Azure DevOps service hooks feed Jira's builds, deployments and development panel through a Forge web trigger. It has secret rotation, retries through a Forge queue, and Runs on Atlassian eligibility, confirmed on a development deploy.</p></li>
-    <li><h3>Worklog Sync for Harvest</h3><p>Turns Harvest time entries into Jira worklogs and runs a Harvest timer from the issue. 745 automated tests pass.</p></li>
-    <li><h3>Email Attachment Viewer for Jira</h3><p>Renders <code>.msg</code> and <code>.eml</code> attachments in the issue view: headers, body, inline images and nested messages. It parses Outlook's message file format, including compressed RTF bodies.</p></li>
+    <li><h3><a href="/text-gadget/">Text &amp; Announcement Gadget for Jira</a></h3><p>A dashboard gadget built on Forge UI Kit. No backend, no scopes, no outbound network calls. Eligible for Runs on Atlassian; in Marketplace review.</p></li>
+    <li><h3><a href="/code-block-plus/">Code Block Plus for Confluence</a></h3><p>A Forge macro with syntax highlighting for 84 languages, PDF and Word export, and an admin page that scans a site for Better Code Macro blocks.</p></li>
+    <li><h3><a href="/azure-builds/">Pipeline Builds &amp; Deployments via Webhook for Jira</a></h3><p>Azure DevOps service hooks feed Jira's builds, deployments and development panel through a Forge web trigger. It has secret rotation, retries through a Forge queue, and Runs on Atlassian eligibility, confirmed on a development deploy.</p></li>
+    <li><h3><a href="/worklog-sync/">Worklog Sync for Harvest</a></h3><p>Turns Harvest time entries into Jira worklogs and runs a Harvest timer from the issue. 745 automated tests pass.</p></li>
+    <li><h3><a href="/email-viewer/">Email Attachment Viewer for Jira</a></h3><p>Renders <code>.msg</code> and <code>.eml</code> attachments in the issue view: headers, body, inline images and nested messages. It parses Outlook's message file format, including compressed RTF bodies.</p></li>
   </ul>
   <p class="ports-ews"><strong>On EWS:</strong> I have no past EWS-to-Graph job to show. The email viewer shows I can work with Outlook message formats. For a Graph port, my method is to list every EWS call in your code, map each one to its Graph equivalent using Microsoft's EWS-to-Graph mapping,<sup class="ports-cite"><a href="#ports-src-3" aria-label="Source 3">3</a></sup> and flag anything without one before you pay.</p>
 </section>
@@ -136,7 +139,7 @@ noindex: true
     <div class="ports-q"><h3>What about our data and security?</h3>
     <p>I work only in your development site or test tenant, never in production, and I do not need production data. Use test data or made-up data. The handover notes list every scope and Graph permission the code asks for, so your security team can review it.</p></div>
     <div class="ports-q"><h3>Are you an Atlassian Solution Partner?</h3>
-    <p>No. Ironmile builds Forge apps and is registered as a Marketplace vendor; none is listed yet. If your client needs a Solution Partner, I can work as a subcontractor behind one.</p></div>
+    <p>No. Ironmile is a Marketplace vendor with {{ atl_live.size }} Forge apps live on the Atlassian Marketplace. If your client needs a Solution Partner, I can work as a subcontractor behind one.</p></div>
     <div class="ports-q"><h3>Will my app keep its Marketplace listing and customers?</h3>
     <p>That depends on how the app moves. Atlassian documents a path for moving an existing Connect app onto Forge. Which path fits your app goes in the quote. Listing changes and the Marketplace submission stay with you.</p></div>
     <div class="ports-q"><h3>When should I start?</h3>

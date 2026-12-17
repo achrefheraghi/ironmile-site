@@ -1,0 +1,227 @@
+---
+layout: landing
+title: Services
+description: Hire Ironmile for Atlassian Forge, Google Workspace and Windows apps, automation, and narrated or animated videos. Fixed-price quotes.
+permalink: /services/
+---
+{%- assign atl = site.data.products | where: 'group', 'atlassian' -%}
+{%- assign goo = site.data.products | where: 'group', 'google' -%}
+{%- assign win = site.data.products | where: 'group', 'windows' -%}
+<section class="hero svc-hero" aria-labelledby="svc-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Ironmile · services</p>
+      <h1 id="svc-h">Apps, automation and video from <span class="hl">one studio</span>.</h1>
+      <p class="lead">I build apps for Jira, Confluence, Google Workspace and Windows. I automate work you repeat by hand. I make narrated and animated videos. Every job starts with a fixed price.</p>
+      <div class="row">
+        <a class="btn primary big" href="mailto:support@ironmile.dev?subject=App%20or%20port%20quote">Get an app or port quote</a>
+        <a class="btn ghost big" href="mailto:support@ironmile.dev?subject=Video%20brief">Send a video brief</a>
+      </div>
+    </div>
+    <nav class="svc-index" aria-label="On this page">
+      <p class="svc-index-h" aria-hidden="true">On this page</p>
+      <ol>
+        <li><a href="#apps"><span class="svc-index-n" aria-hidden="true">01</span><span><strong>App development</strong><small>Forge, Google Workspace, Windows, ports</small></span></a></li>
+        <li><a href="#automation"><span class="svc-index-n" aria-hidden="true">02</span><span><strong>Automation and AI pipelines</strong><small>Scrapers, scripts, Apps Script, AI video</small></span></a></li>
+        <li><a href="#video"><span class="svc-index-n" aria-hidden="true">03</span><span><strong>Video production</strong><small>Documentaries, explainers, stories, Shorts</small></span></a></li>
+        <li><a href="#how"><span class="svc-index-n" aria-hidden="true">04</span><span><strong>How it works</strong><small>Brief, quote, build, handover</small></span></a></li>
+        <li><a href="#faq"><span class="svc-index-n" aria-hidden="true">05</span><span><strong>Questions</strong><small>Payment, timeline, samples</small></span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+<div class="mile-rule" aria-hidden="true"></div>
+
+<section class="band svc" id="apps" aria-labelledby="apps-h">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <p class="svc-n" aria-hidden="true">01 / 03</p>
+        <h2 id="apps-h" class="sec">App development</h2>
+      </div>
+      <p class="band-kicker">I build small apps that do one job well, on the platforms your team already uses. You can check my work before you write: every app below links to its page or its store listing.</p>
+    </div>
+    <div class="svc-body">
+      <div class="tracks">
+        <article class="track track-wide">
+          <p class="track-k">Jira and Confluence Cloud</p>
+          <h3>Atlassian Forge apps</h3>
+          <p>Dashboard gadgets, macros, issue panels, webhook and REST integrations, and admin pages. I also write the Marketplace listing and the privacy and security pages.</p>
+          {%- assign atl_forge = site.data.products | where: 'group', 'atlassian' -%}{%- assign atl_live = atl_forge | where: 'status', 'live' -%}{%- assign atl_rev = atl_forge.size | minus: atl_live.size -%}<p class="track-proof">{{ atl_live.size }} of my Forge apps are live on the Atlassian Marketplace.{% if atl_rev > 0 %} {{ atl_rev }} more in review.{% endif %}</p>
+          <ul class="proof-links">
+            {% for p in atl %}<li><a href="/{{ p.slug }}/"><img src="{{ p.icon | relative_url }}" alt="" width="22" height="22" loading="lazy"><span>{{ p.name | escape }}</span></a>{% if p.status != 'live' %}<span class="pill is-review">In review</span>{% endif %}</li>{% endfor %}
+          </ul>
+        </article>
+        <article class="track">
+          <p class="track-k">Google Docs and Workspace</p>
+          <h3>Google Workspace add-ons</h3>
+          <p>Add-ons for Google Workspace, and Apps Script projects.</p>
+          <ul class="proof-links">
+            {% for p in goo %}<li><a href="/{{ p.slug }}/"><img src="{{ p.icon | relative_url }}" alt="" width="22" height="22" loading="lazy"><span>{{ p.name | escape }}</span></a></li>{% endfor %}
+          </ul>
+        </article>
+        <article class="track">
+          <p class="track-k">Microsoft Store</p>
+          <h3>Windows desktop apps</h3>
+          <p>Windows apps, built and published on the Microsoft Store.</p>
+          <ul class="proof-links">
+            {% for p in win %}<li><a href="{{ p.install_url }}" rel="noopener"><img src="{{ p.icon | relative_url }}" alt="" width="22" height="22" loading="lazy"><span>{{ p.name | escape }}<span class="sr"> on Microsoft Store</span></span></a></li>{% endfor %}
+          </ul>
+        </article>
+        <article class="track track-port track-wide">
+          <p class="track-k">Fixed-price ports</p>
+          <h3>Platform ports</h3>
+          <p>I move one Atlassian Connect app to Forge, or one EWS script or app to Microsoft Graph. You know the price before any work starts.</p>
+          <p class="track-price"><span><strong>$750</strong> small port</span><span><strong>$1,500</strong> standard port</span></p>
+          <a class="track-link" href="/ports/">Sizes, scope and deadlines</a>
+        </article>
+      </div>
+      <div class="svc-get">
+        <h3>What you get</h3>
+        <ul class="ticks">
+          <li>A fixed quote within 2 business days.</li>
+          <li>The app, built to the scope in the quote.</li>
+          <li>One revision round.</li>
+          <li>For Forge apps: the Marketplace listing, the privacy page and the security page.</li>
+          <li>The full source code and handover notes.</li>
+        </ul>
+        <a class="btn primary big" href="mailto:support@ironmile.dev?subject=App%20quote">Ask for an app quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt svc" id="automation" aria-labelledby="automation-h">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <p class="svc-n" aria-hidden="true">02 / 03</p>
+        <h2 id="automation-h" class="sec">Automation and AI pipelines</h2>
+      </div>
+      <p class="band-kicker">I turn work you repeat by hand into scripts and workflows that run on their own.</p>
+    </div>
+    <div class="svc-body">
+      <div>
+        <ul class="tracks">
+          <li class="track"><h3>Web scrapers and data exports</h3><p>Collect data from websites and export it to a spreadsheet or a CSV file.</p></li>
+          <li class="track"><h3>Workflow scripts</h3><p>Python scripts that connect the tools you use and pass data between them, on a schedule or when something happens.</p></li>
+          <li class="track"><h3>Google Apps Script</h3><p>Automations that run inside Google Sheets, Docs, Gmail and Drive.</p></li>
+          <li class="track"><h3>AI content pipelines</h3><p>Pipelines that write, voice, render and publish videos through the YouTube and Facebook APIs.</p></li>
+        </ul>
+        <p class="svc-proof"><span class="track-k">Proof</span> I run my own video channels on this pipeline.</p>
+      </div>
+      <div class="svc-get">
+        <h3>What you get</h3>
+        <ul class="ticks">
+          <li>A fixed quote within 2 business days that says what the automation does.</li>
+          <li>The script or workflow, built to the scope in the quote.</li>
+          <li>One revision round.</li>
+          <li>The source code and handover notes: how it runs and how to change it.</li>
+        </ul>
+        <a class="btn primary big" href="mailto:support@ironmile.dev?subject=Automation%20quote">Describe your automation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark svc" id="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <p class="svc-n" aria-hidden="true">03 / 03</p>
+        <h2 id="video-h" class="sec">Video production</h2>
+      </div>
+      <div>
+        <p class="band-kicker">I make narrated and animated videos: 16:9 for YouTube and wide screens, 9:16 cuts for Shorts and Reels.</p>
+        <div class="frames" aria-hidden="true"><span class="frame frame-wide">16:9</span><span class="frame frame-tall">9:16</span></div>
+      </div>
+    </div>
+    <ul class="formats">
+      <li><span class="fmt-n" aria-hidden="true">01</span><h3>History documentaries</h3><p>Narrated history, told with animated maps.</p></li>
+      <li><span class="fmt-n" aria-hidden="true">02</span><h3>Science and "what if" explainers</h3><p>Science topics and "what if" questions, explained step by step.</p></li>
+      <li><span class="fmt-n" aria-hidden="true">03</span><h3>Stories for children</h3><p>Animated stories and audiobooks for children.</p></li>
+      <li><span class="fmt-n" aria-hidden="true">04</span><h3>3D character explainers</h3><p>A 3D character presents your product or your app.</p></li>
+      <li><span class="fmt-n" aria-hidden="true">05</span><h3>Shorts and Reels</h3><p>YouTube Shorts and Facebook Reels, cut for vertical screens.</p></li>
+      <li><span class="fmt-n" aria-hidden="true">06</span><h3>Packaging</h3><p>Titles, thumbnails and descriptions for each video.</p></li>
+    </ul>
+    <div class="video-foot">
+      <div class="voice">
+        <h3>Voice</h3>
+        <p>AI narration in a voice you pick from samples, or your own recorded voice.</p>
+        <p class="samples">Sample videos on request.</p>
+      </div>
+      <div class="svc-get">
+        <h3>What you get</h3>
+        <ul class="ticks">
+          <li>A fixed quote within 2 business days.</li>
+          <li>Final video files in 16:9, 9:16 or both.</li>
+          <li>Titles, thumbnails and descriptions, if you add packaging.</li>
+          <li>One revision round.</li>
+        </ul>
+        <a class="btn primary big" href="mailto:support@ironmile.dev?subject=Video%20brief">Send a video brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="how-h" class="sec">How it works</h2>
+      <p class="band-kicker">The same four steps for an app, a port, an automation or a video.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n" aria-hidden="true">01</span><h3>Brief</h3><p>Email what you need.</p></li>
+      <li><span class="step-n" aria-hidden="true">02</span><h3>Fixed quote</h3><p>Within 2 business days.</p></li>
+      <li><span class="step-n" aria-hidden="true">03</span><h3>Build</h3><p>With one revision round.</p></li>
+      <li><span class="step-n" aria-hidden="true">04</span><h3>Handover</h3><p>Code or files, docs, notes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band-alt" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-wrap">
+    <div>
+      <h2 id="faq-h" class="sec">Questions</h2>
+      <p class="muted">Anything else: <a href="mailto:support@ironmile.dev">support@ironmile.dev</a>.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How do I pay?</summary>
+        <p>50% deposit to start, the rest on delivery. It works the same way as the <a href="/ports/">fixed-price ports</a>.</p>
+      </details>
+      <details>
+        <summary>Who does the work?</summary>
+        <p>Ironmile is one independent studio. I do the work myself.</p>
+      </details>
+      <details>
+        <summary>What do I get at the end?</summary>
+        <p>The source code or the final files, plus handover notes.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>The quote gives a delivery date. You see it before you pay anything, and work starts when the 50% deposit arrives.</p>
+      </details>
+      <details>
+        <summary>Can I see samples?</summary>
+        <p>The apps are public: each one has a page on this site or a store listing. For video, email me and I send samples.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact-band" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="eyebrow">Start with an email</p>
+        <h2 id="contact-h">Have an app to build, a platform to leave, or a story to tell on video?</h2>
+        <p>Write to <a href="mailto:support@ironmile.dev">support@ironmile.dev</a>. Tell me what you need and your deadline. I reply with a fixed price and a delivery date within 2 business days.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary big" href="mailto:support@ironmile.dev?subject=App%20or%20port%20quote">Get an app or port quote</a>
+        <a class="btn ghost big" href="mailto:support@ironmile.dev?subject=Video%20brief">Send a video brief</a>
+      </div>
+    </div>
+  </div>
+</section>

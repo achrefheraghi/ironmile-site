@@ -1,6 +1,12 @@
-{%- comment -%} Usage: include install.html p=product [cls=extra] {%- endcomment -%}
+{%- comment -%} Usage: include install.html p=product [cls=extra] [short="1" = card label without the store's full name] {%- endcomment -%}
+{%- assign lbl = include.p.install_label -%}
+{%- assign soon = include.p.pending_label -%}
+{%- if include.short -%}
+{%- assign lbl = lbl | replace: 'Atlassian Marketplace', 'Marketplace' | replace: 'Google Workspace Marketplace', 'Marketplace' -%}
+{%- assign soon = 'Coming soon' -%}
+{%- endif -%}
 {%- if include.p.status == 'live' -%}
-<a class="btn primary {{ include.cls }}" href="{{ include.p.install_url }}"{% if include.p.external or include.p.slug == 'pleading-paper' %} rel="noopener"{% endif %}>{{ include.p.install_label }}</a>
+<a class="btn primary {{ include.cls }}" href="{{ include.p.install_url }}"{% if include.p.external or include.p.slug == 'pleading-paper' %} rel="noopener"{% endif %}>{{ lbl }}{% if include.short %}<span class="sr"> {{ include.p.name | escape }}</span>{% endif %}</a>
 {%- else -%}
-<span class="btn soon {{ include.cls }}" role="note">{{ include.p.pending_label }}</span>
+<span class="btn soon {{ include.cls }}" role="note">{{ soon }}</span>
 {%- endif -%}

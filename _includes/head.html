@@ -1,5 +1,5 @@
 {%- assign pg_title = page.title | default: site.title -%}
-{%- if page.url == '/' -%}{%- assign full_title = 'Ironmile: small apps for Jira, Confluence and Google Docs' -%}{%- else -%}{%- assign full_title = pg_title | append: ' | Ironmile' -%}{%- endif -%}
+{%- if page.url == '/' -%}{%- assign full_title = 'Ironmile: apps for Jira, Confluence, Google Docs and Windows, plus custom apps and video' -%}{%- else -%}{%- assign full_title = pg_title | append: ' | Ironmile' -%}{%- endif -%}
 {%- if page.product -%}{%- assign hp = site.data.products | where: 'slug', page.product | first -%}{%- assign pg_title = hp.name | append: ' ' | append: hp.suffix -%}{%- assign full_title = pg_title | append: ' | Ironmile' -%}{%- assign desc = hp.lead | append: ' ' | append: hp.price -%}{%- else -%}{%- if page.description -%}{%- assign desc = page.description -%}{%- else -%}{%- assign desc = pg_title | append: '. Ironmile makes small apps for Atlassian and Google Workspace.' -%}{%- endif -%}{%- endif -%}
 {%- assign canonical = page.url | replace: 'index.html', '' | remove: '.html' | absolute_url -%}
 {%- assign og_img = '/assets/img/og.png' | absolute_url -%}
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/ironmile-logo.svg' | relative_url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/img/favicon-144.png' | relative_url }}">
-<meta name="theme-color" content="#0E0C2E">
+<meta name="theme-color" content="#0B0A1F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ironmile">
 <meta property="og:title" content="{{ full_title | escape }}">
@@ -25,4 +25,5 @@
 <meta name="twitter:title" content="{{ full_title | escape }}">
 <meta name="twitter:description" content="{{ desc | escape }}">
 <meta name="twitter:image" content="{{ og_img }}">
+<link rel="preload" href="{{ '/assets/fonts/space-grotesk-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">

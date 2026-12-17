@@ -1,7 +1,9 @@
 # One entry per product. Home cards, /docs/, /support/ and product pages all read this file.
 # `security_page: true` = the app has /<slug>/security.
 # Going live on Atlassian: change `status: pending` to `status: live` for that app.
+# `group`: atlassian | google | windows (home page shelves).
 - slug: text-gadget
+  group: atlassian
   security_page: true
   name: Text & Announcement Gadget
   suffix: for Jira
@@ -26,6 +28,7 @@
     - {file: text-gadget-3, alt: "Announcement presets"}
     - {file: text-gadget-4, alt: "Scheduling an announcement"}
 - slug: code-block-plus
+  group: atlassian
   security_page: true
   name: Code Block Plus
   suffix: for Confluence
@@ -51,6 +54,7 @@
     - {file: code-block-plus-2, alt: "The editor with a live code preview"}
     - {file: code-block-plus-3, alt: "A code block in a PDF export"}
 - slug: email-viewer
+  group: atlassian
   security_page: true
   name: Email Attachment Viewer
   suffix: for Jira
@@ -73,6 +77,7 @@
     - {title: You see only what you could already see, text: "The app reads attachments as you and asks for one read-only permission."}
   shots: []
 - slug: azure-builds
+  group: atlassian
   security_page: true
   name: Pipeline Builds & Deployments via Webhook
   suffix: for Jira
@@ -80,8 +85,8 @@
   icon: /assets/img/icons/azure-builds.svg
   benefit: Show Azure Pipelines builds and deployments on Jira issues via a service hook.
   lead: Azure Pipelines builds and deployments on Jira Cloud issues. Azure DevOps pushes events through a service hook to a private webhook URL.
-  status: pending
-  install_url: https://marketplace.atlassian.com/apps/141832223
+  status: live
+  install_url: https://marketplace.atlassian.com/apps/141832223/pipeline-builds-deployments-via-webhook-for-jira
   install_label: Install from Atlassian Marketplace
   pending_label: Coming soon on Atlassian Marketplace
   price: Free for up to 10 users, then $0.50 per user / month.
@@ -96,6 +101,7 @@
     - {file: azure-builds-2, alt: "The Jira Deployments view"}
     - {file: azure-builds-3, alt: "The admin connect screen"}
 - slug: worklog-sync
+  group: atlassian
   security_page: true
   name: Worklog Sync
   suffix: for Harvest
@@ -122,6 +128,7 @@
     - {file: worklog-sync-4, alt: "Connecting a Harvest account"}
     - {file: worklog-sync-5, alt: "The sync log"}
 - slug: pleading-paper
+  group: google
   name: Pleading Paper & Caption Builder
   suffix: for Google Docs™
   platform: Google Docs
@@ -144,6 +151,7 @@
     - {file: pleading-paper-2, alt: "The caption form in the sidebar"}
     - {file: pleading-paper-3, alt: "A finished pleading page with caption"}
 - slug: pubrescue
+  group: windows
   name: PubRescue
   suffix: for Windows
   platform: Windows
@@ -155,6 +163,7 @@
   install_url: https://apps.microsoft.com/detail/9P8BPMX15LD4
   install_label: Get it on Microsoft Store
 - slug: taskrescue
+  group: windows
   name: TaskRescue
   suffix: for Windows
   platform: Windows
@@ -166,6 +175,7 @@
   install_url: https://apps.microsoft.com/detail/9P4Z7JPDTZFG
   install_label: Get it on Microsoft Store
 - slug: vectilo
+  group: windows
   name: Vectilo
   suffix: for Windows
   platform: Windows

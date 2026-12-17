@@ -5,21 +5,195 @@
 </head>
 <body>
 {% include header.html %}
+{%- assign live_apps = site.data.products | where: 'status', 'live' -%}
+{%- assign atl = site.data.products | where: 'group', 'atlassian' -%}
+{%- assign goo = site.data.products | where: 'group', 'google' -%}
+{%- assign win = site.data.products | where: 'group', 'windows' -%}
 <main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Ironmile</p>
-      <h1>Small apps that do one job well.</h1>
-      <p class="lead">For Jira, Confluence, Google Docs and Windows. Clear docs, a real support inbox.</p>
-      <a class="btn primary big" href="#products">Browse the apps</a>
+  <section class="hero home-hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Ironmile · apps and video studio</p>
+        <h1 id="hero-h">Small apps that do <span class="hl">one job</span> well.</h1>
+        <p class="lead">{{ live_apps.size }} live apps on the Atlassian, Google Workspace and Microsoft stores. Need an app built, a platform port or a video made? Hire the studio that ships them.</p>
+        <div class="row">
+          <a class="btn primary big" href="#products">Browse the apps</a>
+          <a class="btn ghost big" href="/services/">Hire Ironmile</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="hero-art" viewBox="0 0 480 360" width="480" height="360" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="im-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" fill="none" stroke="#282557" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="im-fade" cx="0.55" cy="0.5" r="0.6">
+              <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <mask id="im-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="360">
+              <rect width="480" height="360" fill="url(#im-fade)"/>
+            </mask>
+          </defs>
+          <rect width="480" height="360" fill="url(#im-grid)" mask="url(#im-mask)"/>
+          <g fill="none" stroke-linecap="round" stroke-width="1.5">
+            <path class="contour c1" d="M-10 318C110 286 214 346 320 304S452 252 490 268" stroke="#3D35C9" stroke-opacity=".55"/>
+            <path class="contour c2" d="M-10 262C70 222 140 292 228 254S392 170 490 206" stroke="#3D35C9" stroke-opacity=".75"/>
+            <path class="contour c3" d="M-10 206C80 160 160 236 252 192S404 102 490 138" stroke="#7B74FF" stroke-opacity=".45"/>
+            <path class="contour c4" d="M-10 146C96 104 186 170 280 126S424 44 490 72" stroke="#3D35C9" stroke-opacity=".6"/>
+            <path class="contour c5" d="M104 84c30-30 104-30 124 2s-14 62-62 62-90-34-62-64z" stroke="#7B74FF" stroke-opacity=".5"/>
+            <path class="contour c6" d="M134 92c18-16 60-14 70 4s-10 32-36 32-50-20-34-36z" stroke="#7B74FF" stroke-opacity=".35"/>
+          </g>
+          <text class="cap" x="24" y="36">ROUTE · 4 STOPS</text>
+          <path class="route-glow" d="M20 300H120L180 240H280L340 180H380L440 120V48" fill="none" stroke="#F5A623" stroke-opacity=".16" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="route" d="M20 300H120L180 240H280L340 180H380L440 120V48" fill="none" stroke="#F5A623" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="route-ticks" d="M20 300H120L180 240H280L340 180H380L440 120V48" fill="none" stroke="#F5A623" stroke-opacity=".7" stroke-width="12" stroke-dasharray="1.5 10.5"/>
+          <path class="signal" d="M20 300H120L180 240H280L340 180H380L440 120V48" fill="none" stroke="#FFE2A8" stroke-width="4" stroke-linecap="round" stroke-dasharray="28 1200" stroke-dashoffset="28"/>
+          <g class="node n1"><circle cx="70" cy="300" r="17" fill="none" stroke="#F5A623" stroke-opacity=".3"/><circle cx="70" cy="300" r="10" fill="#0B0A1F" stroke="#F5A623" stroke-width="3"/><circle cx="70" cy="300" r="3.5" fill="#F5A623"/></g>
+          <g class="node n2"><circle cx="230" cy="240" r="17" fill="none" stroke="#F5A623" stroke-opacity=".3"/><circle cx="230" cy="240" r="10" fill="#0B0A1F" stroke="#F5A623" stroke-width="3"/><circle cx="230" cy="240" r="3.5" fill="#F5A623"/></g>
+          <g class="node n3"><circle cx="360" cy="180" r="17" fill="none" stroke="#F5A623" stroke-opacity=".3"/><circle cx="360" cy="180" r="10" fill="#0B0A1F" stroke="#F5A623" stroke-width="3"/><circle cx="360" cy="180" r="3.5" fill="#F5A623"/></g>
+          <g class="node n4"><circle cx="440" cy="72" r="17" fill="none" stroke="#F5A623" stroke-opacity=".3"/><circle cx="440" cy="72" r="10" fill="#0B0A1F" stroke="#F5A623" stroke-width="3"/><circle cx="440" cy="72" r="3.5" fill="#F5A623"/></g>
+          <text class="label l1" x="70" y="334" text-anchor="middle"><tspan class="lab-n">01</tspan> JIRA</text>
+          <text class="label l2" x="230" y="274" text-anchor="middle"><tspan class="lab-n">02</tspan> DOCS</text>
+          <text class="label l3" x="366" y="214" text-anchor="middle"><tspan class="lab-n">03</tspan> WINDOWS</text>
+          <text class="label l4" x="420" y="76" text-anchor="end"><tspan class="lab-n">04</tspan> VIDEO</text>
+        </svg>
+      </div>
     </div>
   </section>
-  <section class="wrap" id="products" aria-labelledby="products-h">
-    <h2 id="products-h" class="sec">Products</h2>
-    <div class="grid">
-      {% for p in site.data.products %}{% include card.html p=p %}{% endfor %}
+  <div class="mile-rule" aria-hidden="true"></div>
+
+  <section class="proof-band" aria-label="Ironmile in short">
+    <div class="wrap">
+      <ul class="proof">
+        <li><strong>{{ live_apps.size }}</strong> <span>live apps</span></li>
+        <li><strong>3</strong> <span>app stores</span></li>
+        <li><strong>Fixed-price</strong> <span>quotes</span></li>
+        <li><strong>No trackers</strong> <span>on this site</span></li>
+      </ul>
     </div>
-    {{ content }}
+  </section>
+
+  <section class="band apps" id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 id="products-h" class="sec">Apps</h2>
+        <p class="band-kicker">For Jira, Confluence, Google Docs and Windows. Clear docs, a real support inbox.</p>
+      </div>
+
+      {% if atl.size > 0 %}
+      <div class="shelf shelf-atlassian">
+        <h3 class="shelf-h">Atlassian Cloud <span class="shelf-n">{% if atl.size < 10 %}0{% endif %}{{ atl.size }} {% if atl.size == 1 %}app{% else %}apps{% endif %}</span></h3>
+        <div class="grid">
+          {% for p in atl %}{% include card.html p=p %}{% endfor %}
+          <a class="hire-tile" href="/services/#apps">
+            <span class="hire-k">Custom build</span>
+            <span class="hire-t">Need a Jira or Confluence app of your own?</span>
+            <span class="hire-d">I build Forge apps to a fixed quote.</span>
+            <span class="hire-go">Hire Ironmile <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if goo.size > 0 %}
+      <div class="shelf shelf-google">
+        <h3 class="shelf-h">Google Workspace <span class="shelf-n">{% if goo.size < 10 %}0{% endif %}{{ goo.size }} {% if goo.size == 1 %}app{% else %}apps{% endif %}</span></h3>
+        <div class="grid">
+          {% for p in goo %}{% include card.html p=p %}{% endfor %}
+          <a class="hire-tile" href="/services/#apps">
+            <span class="hire-k">Custom build</span>
+            <span class="hire-t">Need a Google Workspace add-on or an Apps Script automation?</span>
+            <span class="hire-d">I build them to a fixed quote.</span>
+            <span class="hire-go">Hire Ironmile <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if win.size > 0 %}
+      <div class="shelf shelf-windows">
+        <h3 class="shelf-h">Windows <span class="shelf-n">{% if win.size < 10 %}0{% endif %}{{ win.size }} {% if win.size == 1 %}app{% else %}apps{% endif %}</span></h3>
+        <div class="grid">
+          {% for p in win %}{% include card.html p=p %}{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {{ content }}
+    </div>
+  </section>
+
+  <section class="band band-dark services-band" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 id="services-h" class="sec">Hire the studio</h2>
+        <p class="band-kicker">The studio behind these apps also takes client work: apps, ports, automation and video. Every job gets a fixed quote first.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <p class="pillar-n" aria-hidden="true">01</p>
+          <h3><a class="cover" href="/services/#apps">App development</a></h3>
+          <ul>
+            <li>Atlassian Forge apps for Jira and Confluence</li>
+            <li>Google Workspace add-ons and Apps Script</li>
+            <li>Windows apps, and ports off Connect or EWS</li>
+          </ul>
+          <span class="pillar-go" aria-hidden="true">Apps and ports &rarr;</span>
+        </article>
+        <article class="pillar">
+          <p class="pillar-n" aria-hidden="true">02</p>
+          <h3><a class="cover" href="/services/#automation">Automation</a></h3>
+          <ul>
+            <li>Web scrapers and data exports</li>
+            <li>Python and Apps Script workflows</li>
+            <li>AI pipelines that write, voice and publish video</li>
+          </ul>
+          <span class="pillar-go" aria-hidden="true">Automation &rarr;</span>
+        </article>
+        <article class="pillar">
+          <p class="pillar-n" aria-hidden="true">03</p>
+          <h3><a class="cover" href="/services/#video">Video production</a></h3>
+          <ul>
+            <li>History documentaries with animated maps</li>
+            <li>Explainers, children's stories, 3D characters</li>
+            <li>16:9 for YouTube, 9:16 for Shorts and Reels</li>
+          </ul>
+          <span class="pillar-go" aria-hidden="true">Video &rarr;</span>
+        </article>
+      </div>
+      <p class="band-more"><a href="/services/">See all services and how a quote works</a></p>
+    </div>
+  </section>
+
+  <section class="band band-alt how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 id="how-h" class="sec">How it works</h2>
+        <p class="band-kicker">The same four steps for an app, a port or a video.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n" aria-hidden="true">01</span><h3>Brief</h3><p>Email what you need.</p></li>
+        <li><span class="step-n" aria-hidden="true">02</span><h3>Fixed quote</h3><p>Within 2 business days.</p></li>
+        <li><span class="step-n" aria-hidden="true">03</span><h3>Build</h3><p>With one revision round.</p></li>
+        <li><span class="step-n" aria-hidden="true">04</span><h3>Handover</h3><p>Code or files, docs, notes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band contact-band" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <p class="eyebrow">Start with an email</p>
+          <h2 id="contact-h">Have an app to build, a platform to leave, or a story to tell on video?</h2>
+          <p>Write to <a href="mailto:support@ironmile.dev">support@ironmile.dev</a>. Tell me what you need and your deadline. I reply with a fixed price and a delivery date within 2 business days.</p>
+        </div>
+        <div class="row">
+          <a class="btn primary big" href="mailto:support@ironmile.dev?subject=App%20or%20port%20quote">Get an app or port quote</a>
+          <a class="btn ghost big" href="mailto:support@ironmile.dev?subject=Video%20brief">Send a video brief</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 {% include footer.html %}

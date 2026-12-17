@@ -7,27 +7,33 @@
 {% include header.html %}
 {%- assign p = site.data.products | where: 'slug', page.product | first -%}
 <main id="main">
-  <section class="hero product-hero">
-    <div class="wrap">
-      <p class="crumb"><a href="/#products">All products</a></p>
-      <div class="ph-head">
-        <img class="ic big-ic" src="{{ p.icon | relative_url }}" alt="" width="72" height="72">
-        <div>
-          <span class="badge">{{ p.platform }}</span>
-          <h1>{{ p.name | escape }} <small>{{ p.suffix }}</small></h1>
+  <section class="hero product-hero" aria-labelledby="ph-h">
+    <div class="wrap ph-grid">
+      <div class="ph-main">
+        <p class="crumb"><a href="/#products">Apps</a></p>
+        <div class="ph-head">
+          <img class="ic big-ic" src="{{ p.icon | relative_url }}" alt="" width="72" height="72">
+          <div>
+            <p class="ph-meta"><span class="badge">{{ p.platform }}</span>{% if p.status == 'live' %}<span class="pill is-live">Live</span>{% else %}<span class="pill is-review">In review</span>{% endif %}</p>
+            <h1 id="ph-h">{{ p.name | escape }} <small>{{ p.suffix }}</small></h1>
+          </div>
+        </div>
+        <p class="lead">{{ p.lead | escape }}</p>
+        <div class="row">
+          {% include install.html p=p cls="big" %}
+          <a class="btn ghost big" href="{{ p.docs_url }}">{{ p.docs_label | default: 'Read the docs' }}</a>
         </div>
       </div>
-      <p class="lead">{{ p.lead | escape }}</p>
-      <div class="row">
-        {% include install.html p=p cls="big" %}
-        <a class="btn ghost big" href="{{ p.docs_url }}">{{ p.docs_label | default: 'Read the docs' }}</a>
+      <div class="ph-spec">
+        <p class="ph-label">Price</p>
+        <p class="price">{{ p.price }}</p>
+        {% if p.price_note %}<p class="price-note">{{ p.price_note }}</p>{% endif %}
+        <p class="ph-label" aria-hidden="true">At a glance</p>
+        <ul class="chips" aria-label="At a glance">{% for c in p.chips %}<li>{{ c }}</li>{% endfor %}</ul>
       </div>
-      <p class="price">{{ p.price }}</p>
-      {% if p.price_note %}<p class="price-note">{{ p.price_note }}</p>{% endif %}
-      <ul class="chips" aria-label="At a glance">{% for c in p.chips %}<li>{{ c }}</li>{% endfor %}</ul>
     </div>
   </section>
-  <div class="wrap">
+  <div class="wrap product-body">
     {% if p.shots.size > 0 %}
     <section class="shots" aria-label="Screenshots">
       {% for s in p.shots %}
