@@ -120,7 +120,7 @@ noindex: true
   <h2 id="ports-built">What I have built</h2>
   <p>I have not done a paid port before. Here is the Forge work you can judge me on. {{ atl_live.size }} of these apps are live on the Atlassian Marketplace{% if atl_rev > 0 %}; {{ atl_rev }} in review{% endif %}.</p>
   <ul class="ports-work">
-    <li><h3><a href="/text-gadget/">Text &amp; Announcement Gadget for Jira</a></h3><p>A dashboard gadget built on Forge UI Kit. No backend, no scopes, no outbound network calls. Eligible for Runs on Atlassian; in Marketplace review.</p></li>
+    <li><h3><a href="/text-gadget/">Text &amp; Announcement Gadget for Jira</a></h3><p>A dashboard gadget built on Forge UI Kit. No backend, no scopes, no outbound network calls. Eligible for Runs on Atlassian{% assign tg = atl_forge | where: 'slug', 'text-gadget' | first %}{% if tg.status != 'live' %}; in Marketplace review{% endif %}.</p></li>
     <li><h3><a href="/code-block-plus/">Code Block Plus for Confluence</a></h3><p>A Forge macro with syntax highlighting for 84 languages, PDF and Word export, and an admin page that scans a site for Better Code Macro blocks.</p></li>
     <li><h3><a href="/azure-builds/">Pipeline Builds &amp; Deployments via Webhook for Jira</a></h3><p>Azure DevOps service hooks feed Jira's builds, deployments and development panel through a Forge web trigger. It has secret rotation, retries through a Forge queue, and Runs on Atlassian eligibility, confirmed on a development deploy.</p></li>
     <li><h3><a href="/worklog-sync/">Worklog Sync for Harvest</a></h3><p>Turns Harvest time entries into Jira worklogs and runs a Harvest timer from the issue. 745 automated tests pass.</p></li>
